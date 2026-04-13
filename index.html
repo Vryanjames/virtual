@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Gift for My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Handlee&family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            min-height: 100vh;
+            font-family: 'Handlee', cursive;
+            overflow-x: hidden;
+        }
+        
+        /* Background with hearts */
+        .paper-bg {
+            background-color: #f5f3f0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(196, 30, 58, 0.08) 0%, transparent 15%),
+                radial-gradient(circle at 80% 20%, rgba(196, 30, 58, 0.08) 0%, transparent 12%),
+                radial-gradient(circle at 40% 80%, rgba(196, 30, 58, 0.08) 0%, transparent 10%),
+                radial-gradient(circle at 70% 60%, rgba(196, 30, 58, 0.08) 0%, transparent 13%),
+                radial-gradient(circle at 10% 70%, rgba(196, 30, 58, 0.08) 0%, transparent 11%),
+                radial-gradient(circle at 90% 90%, rgba(196, 30, 58, 0.08) 0%, transparent 14%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 69, 69, 0.02) 2px, rgba(139, 69, 69, 0.02) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 69, 69, 0.02) 2px, rgba(139, 69, 69, 0.02) 4px);
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .handwritten {
+            font-family: 'Patrick Hand', cursive;
+        }
+        
+        .title-font {
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 3px;
+        }
+        
+        /* Landing Page */
+        .landing-content {
+            text-align: center;
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .character-gif {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 30px;
+            object-fit: contain;
+        }
+        
+        .btn-outline {
+            border: 2px solid #8b2635;
+            color: #8b2635;
+            background: transparent;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn-outline:hover {
+            background: #8b2635;
+            color: white;
+        }
+        
+        /* Sad Page */
+        .sad-page {
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sad-text {
+            font-size: 42px;
+            color: #c41e3a;
+            margin: 20px 0 30px 0;
+            transform: rotate(-3deg);
+        }
+        
+        /* Main Menu */
+        .menu-content {
+            text-align: center;
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+        
+        .menu-title {
+            color: #8b2635;
+            font-size: 32px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        
+        .menu-subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 50px;
+            font-family: 'Patrick Hand', cursive;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 160px);
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .frame-card {
+            width: 160px;
+            height: 160px;
+            border: 3px solid #8b2635;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .frame-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139, 38, 53, 0.15);
+        }
+        
+        .frame-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        
+        /* Photos Section */
+        .photos-wrapper {
+            padding: 40px 20px 60px;
+            min-height: 100vh;
+        }
+        
+        .photos-container {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 650px;
+        }
+        
+        .photo-polaroid {
+            position: absolute;
+            background: white;
+            padding: 6px 6px 30px 6px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .photo-polaroid:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .photo-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #90EE90 50%, #7FCD7F 100%);
+        }
+        
+        .label {
+            position: absolute;
+            font-family: 'Patrick Hand', cursive;
+            color: #444;
+            font-size: 13px;
+        }
+        
+        /* Positions */
+        .polaroid-1 { left: 5%; top: 0%; transform: rotate(-8deg); }
+        .label-1 { left: 18%; top: 4%; }
+        
+        .polaroid-2 { left: 15%; top: 22%; transform: rotate(4deg); z-index: 5; }
+        
+        .polaroid-3 { left: 3%; top: 42%; transform: rotate(-6deg); }
+        .label-2 { left: 8%; top: 40%; }
+        
+        .polaroid-4 { left: 25%; top: 3%; transform: rotate(6deg); }
+        
+        .polaroid-5 { left: 28%; top: 32%; transform: rotate(-4deg); }
+        
+        .polaroid-6 { left: 30%; top: 55%; transform: rotate(8deg); }
+        .label-3 { left: 26%; top: 80%; }
+        
+        .polaroid-7 { left: 38%; top: 12%; transform: rotate(10deg); }
+        
+        .polaroid-8 { left: 42%; top: 38%; transform: rotate(-6deg); }
+        
+        .polaroid-9 { left: 45%; top: 62%; transform: rotate(4deg); }
+        
+        .polaroid-10 { left: 55%; top: 0%; transform: rotate(-4deg); z-index: 5; }
+        .label-4 { left: 70%; top: 2%; }
+        
+        .polaroid-11 { left: 58%; top: 28%; transform: rotate(8deg); }
+        .label-5 { left: 68%; top: 26%; }
+        
+        .polaroid-12 { left: 65%; top: 48%; transform: rotate(-10deg); }
+        
+        .polaroid-13 { left: 75%; top: 12%; transform: rotate(4deg); }
+        
+        .polaroid-14 { left: 78%; top: 38%; transform: rotate(-6deg); }
+        
+        /* Curved arrows */
+        .arrow-curved {
+            position: absolute;
+            pointer-events: none;
+        }
+        
+        .arrow-1 { left: 15%; top: 1%; width: 40px; height: 30px; }
+        .arrow-2 { left: 11%; top: 41%; width: 40px; height: 30px; }
+        .arrow-3 { left: 37%; top: 77%; width: 40px; height: 30px; }
+        .arrow-4 { left: 67%; top: 3%; width: 40px; height: 30px; }
+        .arrow-5 { left: 71%; top: 29%; width: 40px; height: 30px; }
+        
+        /* Bottom section - ONLY return button at bottom */
+        .bottom-section {
+            text-align: center;
+            margin-top: 80px;
+            padding-bottom: 40px;
+        }
+        
+        .captured-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #c41e3a;
+            margin-bottom: 15px;
+        }
+        
+        .dashed-line {
+            width: 70%;
+            max-width: 600px;
+            height: 2px;
+            background-image: repeating-linear-gradient(
+                to right,
+                #666 0,
+                #666 6px,
+                transparent 6px,
+                transparent 12px
+            );
+            margin: 0 auto 25px;
+        }
+        
+        .return-btn {
+            border: 2px solid #8b2635;
+            color: #8b2635;
+            background: transparent;
+            padding: 10px 35px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Quicksand', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .return-btn:hover {
+            background: #8b2635;
+            color: white;
+        }
+        
+        /* Flowers Section */
+        .flowers-wrapper {
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+        
+        .flowers-layout {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+        }
+        
+        .messages-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 260px;
+        }
+        
+        .message-tag {
+            border: 2px solid #8b2635;
+            border-radius: 20px;
+            padding: 12px 18px;
+            background: white;
+            font-size: 13px;
+            line-height: 1.4;
+            font-family: 'Patrick Hand', cursive;
+        }
+        
+        .tag-left { text-align: right; }
+        .tag-right { text-align: left; }
+        
+        .flower-center {
+            text-align: center;
+        }
+        
+        .flower-gif {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+        
+        .flower-label {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 24px;
+            color: #8b2635;
+            margin: 15px 0 5px 0;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .flower-sub {
+            font-family: 'Patrick Hand', cursive;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* Music Section */
+        .music-wrapper {
+            padding: 60px 20px;
+            min-height: 100vh;
+            text-align: center;
+        }
+        
+        .video-box {
+            max-width: 600px;
+            margin: 30px auto;
+            border: 3px solid #8b2635;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+        
+        .video-box video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .song-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #c41e3a;
+            margin: 25px 0 10px 0;
+        }
+        
+        .secret-btn {
+            background: #8b2635;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Handlee', cursive;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+        
+        /* Letter Section */
+        .letter-wrapper {
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+        
+        .letter-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border: 2px solid #8b2635;
+            border-radius: 12px;
+            padding: 35px;
+            line-height: 1.9;
+            font-size: 15px;
+            font-family: 'Patrick Hand', cursive;
+            color: #444;
+        }
+        
+        @media (max-width: 768px) {
+            .photos-container { height: 800px; }
+            .photo-img { width: 90px; height: 90px; }
+            .menu-grid { grid-template-columns: repeat(2, 140px); gap: 15px; }
+            .frame-card { width: 140px; height: 140px; }
+            .frame-card img { width: 60px; height: 60px; }
+            .messages-column { width: 100%; }
+            .flower-gif { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Landing Page -->
+    <div id="landing" class="page active paper-bg">
+        <div class="landing-content">
+            <img src="heart.gif" class="character-gif" alt="heart">
+            
+            <h1 class="script-font" style="font-size: 64px; color: #333; margin-bottom: -10px;">Hello</h1>
+            <h2 class="script-font" style="font-size: 56px; color: #c41e3a; transform: rotate(-2deg);">My Love!</h2>
+            
+            <p class="handwritten" style="font-size: 18px; color: #666; margin: 25px 0;">do you want to see your gift?</p>
+            
+            <div>
+                <button class="btn-outline" onclick="showPage('mainMenu')">YES PLEASE</button>
+                <button class="btn-outline" onclick="showPage('sadPage')">NO THANKS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sad Page -->
+    <div id="sadPage" class="page paper-bg">
+        <div class="sad-page">
+            <img src="cry.gif" class="character-gif" alt="cry">
+            
+            <h2 class="script-font sad-text">I promise you'll like it</h2>
+            <button class="btn-outline" onclick="showPage('landing')">TRY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="mainMenu" class="page paper-bg">
+        <div class="menu-content">
+            <h2 class="menu-title title-font">THESE ARE FOR YOU!</h2>
+            <p class="menu-subtitle">I hope you like it, I love you!</p>
+            
+            <div class="menu-grid">
+                <!-- album.png -->
+                <div class="frame-card" onclick="showPage('photos')">
+                    <img src="album.png" alt="album">
+                </div>
+                
+                <!-- tulip.png -->
+                <div class="frame-card" onclick="showPage('flowers')">
+                    <img src="tulip.png" alt="tulip">
+                </div>
+                
+                <!-- music.png -->
+                <div class="frame-card" onclick="showPage('music')">
+                    <img src="music.png" alt="music">
+                </div>
+                
+                <!-- email.png -->
+                <div class="frame-card" onclick="showPage('letter')">
+                    <img src="email.png" alt="email">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photos Section - Return at BOTTOM only -->
+    <div id="photos" class="page paper-bg">
+        <div class="photos-wrapper">
+            <div class="photos-container">
+                <!-- my gurl! -->
+                <div class="photo-polaroid polaroid-1">
+                    <img src="memory.png" class="photo-img" alt="memory" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <svg class="arrow-curved arrow-1" viewBox="0 0 40 30">
+                    <path d="M35 8 Q20 5 8 15" stroke="#666" stroke-width="1.5" fill="none"/>
+                    <path d="M12 12 L8 15 L12 18" stroke="#666" stroke-width="1.5" fill="none"/>
+                </svg>
+                <div class="label label-1">my gurl</div>
+                
+                <!-- my gurl -->
+                <div class="photo-polaroid polaroid-2">
+                    <img src="smile.png" class="photo-img" alt="smile" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <div class="photo-polaroid polaroid-3">
+                    <img src="love.png" class="photo-img" alt="love" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <svg class="arrow-curved arrow-2" viewBox="0 0 40 30">
+                    <path d="M8 10 Q20 5 32 12" stroke="#666" stroke-width="1.5" fill="none"/>
+                    <path d="M28 9 L32 12 L28 15" stroke="#666" stroke-width="1.5" fill="none"/>
+                </svg>
+                <div class="label label-2">my gurl</div>
+                
+                <!-- my gurl -->
+                <div class="photo-polaroid polaroid-4">
+                    <img src="dream.png" class="photo-img" alt="dream" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <div class="photo-polaroid polaroid-5">
+                    <img src="bond.png" class="photo-img" alt="bond" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                
+                <!-- my gurl -->
+                <div class="photo-polaroid polaroid-6">
+                    <img src="spark.png" class="photo-img" alt="spark" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <svg class="arrow-curved arrow-3" viewBox="0 0 40 30">
+                    <path d="M32 25 Q20 28 8 20" stroke="#666" stroke-width="1.5" fill="none"/>
+                    <path d="M12 23 L8 20 L12 17" stroke="#666" stroke-width="1.5" fill="none"/>
+                </svg>
+                <div class="label label-3">my gurl</div>
+                
+                <div class="photo-polaroid polaroid-7">
+                    <img src="bliss.png" class="photo-img" alt="bliss" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <div class="photo-polaroid polaroid-8">
+                    <img src="heart.png" class="photo-img" alt="heart" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <div class="photo-polaroid polaroid-9">
+                    <img src="laugh.png" class="photo-img" alt="laugh" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                
+                <!-- my gurl -->
+                <div class="photo-polaroid polaroid-10">
+                    <img src="glow.png" class="photo-img" alt="glow" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <svg class="arrow-curved arrow-4" viewBox="0 0 40 30">
+                    <path d="M8 10 Q20 5 32 12" stroke="#666" stroke-width="1.5" fill="none"/>
+                    <path d="M28 9 L32 12 L28 15" stroke="#666" stroke-width="1.5" fill="none"/>
+                </svg>
+                <div class="label label-4">my gurl</div>
+                
+                <!-- my gurl! -->
+                <div class="photo-polaroid polaroid-11">
+                    <img src="sweet.png" class="photo-img" alt="sweet" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <svg class="arrow-curved arrow-5" viewBox="0 0 40 30">
+                    <path d="M8 12 Q20 8 30 15" stroke="#666" stroke-width="1.5" fill="none"/>
+                    <path d="M26 12 L30 15 L26 18" stroke="#666" stroke-width="1.5" fill="none"/>
+                </svg>
+                <div class="label label-5">my gurl</div>
+                
+                <div class="photo-polaroid polaroid-12">
+                    <img src="forever.png" class="photo-img" alt="forever" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <div class="photo-polaroid polaroid-13">
+                    <img src="moment.png" class="photo-img" alt="moment" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+                <div class="photo-polaroid polaroid-14">
+                    <img src="us.png" class="photo-img" alt="us" onerror="this.style.background='linear-gradient(to bottom, #87CEEB 0%, #90EE90 100%)'">
+                </div>
+            </div>
+            
+            <!-- Return button at BOTTOM only -->
+            <div class="bottom-section">
+                <h2 class="captured-text">captured memories</h2>
+                <div class="dashed-line"></div>
+                <button class="return-btn" onclick="showPage('mainMenu')">RETURN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flowers Section - Return at BOTTOM only -->
+    <div id="flowers" class="page paper-bg">
+        <div class="flowers-wrapper">
+            <div class="flowers-layout">
+                <div class="messages-column">
+                    <div class="message-tag tag-left">You're as lovely as a garden full of flowers after the rain</div>
+                    <div class="message-tag tag-left">Your kindness spreads like the scent of flowers in the spring</div>
+                    <div class="message-tag tag-left">You brighten up my day just like a bunch of blooming flowers</div>
+                    <div class="message-tag tag-left">Whenever you're feeling down, remember you hold a field of flowers</div>
+                    <div class="message-tag tag-left">You're a sunflower in a field of flowers</div>
+                </div>
+                
+                <div class="flower-center">
+                    <img src="flowers.gif" class="flower-gif" alt="flowers">
+                    <h3 class="flower-label">FLOWERS</h3>
+                    <p class="flower-sub">your favorite flower</p>
+                </div>
+                
+                <div class="messages-column">
+                    <div class="message-tag tag-right">Thinking of you is like receiving a beautiful bouquet of flowers</div>
+                    <div class="message-tag tag-right">Just like flowers, you make everything around you beautiful</div>
+                    <div class="message-tag tag-right">Your presence is as refreshing as a walk through a garden</div>
+                    <div class="message-tag tag-right">You bring color to my life just like flowers bring color to the world</div>
+                    <div class="message-tag tag-right">You're as gentle and graceful as a lily, yet as vibrant as a rose</div>
+                </div>
+            </div>
+            
+            <!-- Return at BOTTOM -->
+            <div style="text-align: center; margin-top: 50px;">
+                <div style="width: 200px; height: 2px; background-image: repeating-linear-gradient(to right, #8b2635 0, #8b2635 10px, transparent 10px, transparent 20px); margin: 0 auto 20px;"></div>
+                <h2 class="captured-text" style="font-size: 42px;">virtual flower</h2>
+                <button class="return-btn" onclick="showPage('mainMenu')">RETURN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Section - Return at BOTTOM only -->
+    <div id="music" class="page paper-bg">
+        <div class="music-wrapper">
+            <p class="handwritten" style="font-size: 20px; color: #666; margin-bottom: 25px;">this song reminds me of you (ɔ◔‿◔)ɔ ♥</p>
+            
+            <div class="video-box">
+                <video controls poster="sandali.png" style="max-height: 400px;">
+                    <source src="sandali.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+            <h4 class="song-title">Sandali - Cup of Joe</h4>
+            <button class="secret-btn">secret message: 1:43 - 1:55</button>
+            
+            <!-- Return at BOTTOM -->
+            <div style="width: 200px; height: 2px; background-image: repeating-linear-gradient(to right, #8b2635 0, #8b2635 10px, transparent 10px, transparent 20px); margin: 30px auto;"></div>
+            <h2 class="captured-text" style="font-size: 42px;">song about you</h2>
+            <button class="return-btn" onclick="showPage('mainMenu')">RETURN</button>
+        </div>
+    </div>
+
+    <!-- Letter Section - Return at BOTTOM only -->
+    <div id="letter" class="page paper-bg">
+        <div class="letter-wrapper">
+            <div class="letter-box">
+                <p style="margin-bottom: 15px;">My lovee lovee</p>
+                
+                <p style="margin-bottom: 15px;">Sa dami ng nangyayari sa araw-araw, ikaw pa rin yung madalas pumapasok sa isip ko—kahit sa mga simpleng sandali, kahit wala namang dahilan. Hindi ko alam kung paano mo nagawa, pero unti-unti kang naging parte ng bawat araw ko, hanggang sa hindi ko na mapigilan na hanapin ka sa mga bagay-bagay.</p>
+                
+                <p style="margin-bottom: 15px;">Kahit hindi kita laging kasama, kahit hindi kita nahahawakan o nakikita araw-araw, gusto kong malaman mo na palagi kitang iniisip. Nasa bawat dasal ko yung kaligtasan mo, nasa bawat wish ko yung kasiyahan mo. Kahit malayo ka, malapit ka pa rin sa puso ko.</p>
+                
+                <p style="margin-bottom: 15px;">Sana lagi mong alagaan ang sarili mo, lalo na kapag wala ako sa tabi mo para magpaalala. Kumain ka sa tamang oras, magpahinga ka kapag pagod ka, at huwag mong masyadong pahirapan ang sarili mo. Kahit hindi mo ako nakikita, may isang taong tahimik na nag-aalala at nagmamahal sa’yo.</p>
+                
+                <p style="margin-bottom: 15px;">Hindi ko inaasahan na magiging ganito ka kahalaga sa akin. Hindi lang dahil napapasaya mo ako, kundi dahil sa kung sino ka talaga—sa kabutihan mo, sa pagiging totoo mo, at sa paraan ng pag-aalaga mo. Doon ako unti-unting nahulog sa’yo.</p>
+                
+                <p style="margin-bottom: 15px;">Ang sarap lang isipin na kahit hindi tayo magkasama palagi, nararamdaman pa rin kita. Sa simpleng mensahe mo, sa boses mo, o kahit sa alaala mo lang, parang nandito ka na rin sa tabi ko.</p>
+                
+                <p style="margin-bottom: 15px;">At gusto ko lang ipaalala sa’yo—kahit nasaan ka man, kahit anong pinagdadaanan mo, may isang taong nandito na laging nagmamahal sa’yo, naniniwala sa’yo, at pipiliin ka araw-araw.</p>
+                
+                <p style="margin-bottom: 15px;">Kaya sana, palagi mong aalagaan ang sarili mo—para sa’kin, at para sa atin.</p>
+                
+                <p style="text-align: right; margin-top: 30px;">
+                    I love you Always my lovee lovee<br>
+                    <span class="script-font" style="font-size: 24px; color: #c41e3a;">Tadashi</span>
+                </p>
+            </div>
+            
+            <!-- Return at BOTTOM -->
+            <div style="text-align: center; margin-top: 50px;">
+                <div style="width: 200px; height: 2px; background-image: repeating-linear-gradient(to right, #8b2635 0, #8b2635 10px, transparent 10px, transparent 20px); margin: 0 auto 20px;"></div>
+                <h2 class="captured-text" style="font-size: 42px;">message for my love lovee</h2>
+                <button class="return-btn" onclick="showPage('mainMenu')">RETURN</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
